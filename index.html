@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Digital Transformation Proposal — B2B Export Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --g1:#1a6b3c;--g2:#22913f;--g3:#e8f5ed;--g4:#d1ecda;
+      --gold:#c9a227;--gold2:#f0c040;--goldbg:rgba(201,162,39,.11);
+      --dark:#0b1c11;--dark2:#0f2318;
+      --white:#fff;--gray:#f5f7f5;--border:#deeade;
+      --text:#182818;--muted:#5d6e5d;
+      --r:14px;--sh:0 4px 28px rgba(26,107,60,.09);
+      --shg:0 8px 40px rgba(26,107,60,.15);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased}
+    body.ar{font-family:'Cairo',sans-serif;direction:rtl;text-align:right}
+    img{display:block;max-width:100%}
+
+    /* ════ NAV ════ */
+    nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(11,28,17,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,162,39,.13)}
+    .nav-i{max-width:1200px;margin:auto;padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+    .logo-mark{width:32px;height:32px;background:linear-gradient(135deg,var(--g2),var(--gold));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 12px rgba(201,162,39,.3)}
+    .logo-t{color:#fff;font-weight:800;font-size:14.5px;letter-spacing:-.2px}
+    .logo-t span{color:var(--gold2)}
+    .nav-links{display:flex;gap:6px;list-style:none;overflow-x:auto}
+    .nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:12.5px;font-weight:500;padding:5px 10px;border-radius:8px;transition:all .2s;white-space:nowrap}
+    .nav-links a:hover,.nav-links a.act{color:#fff;background:rgba(255,255,255,.07)}
+    .nav-links a.act{color:var(--gold2)}
+    .nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .lang-btn{background:rgba(201,162,39,.13);border:1px solid rgba(201,162,39,.35);color:var(--gold2);padding:5px 13px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:700;transition:all .2s;white-space:nowrap}
+    .lang-btn:hover{background:var(--gold);color:var(--dark)}
+    @media(max-width:800px){.nav-links{display:none}}
+
+    /* ════ SHARED ════ */
+    section{padding:96px 28px}
+    .w{max-width:1200px;margin:auto}
+    .tag{display:inline-block;background:rgba(26,107,60,.09);border:1px solid rgba(26,107,60,.2);color:var(--g1);padding:4px 13px;border-radius:20px;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:14px}
+    .tag.gold{background:var(--goldbg);border-color:rgba(201,162,39,.3);color:#9a7a10}
+    h2.st{font-size:clamp(1.75rem,3.3vw,2.6rem);font-weight:900;color:var(--text);margin-bottom:10px;line-height:1.2}
+    h2.st em{color:var(--g1);font-style:normal}
+    .sub{color:var(--muted);font-size:.96rem;max-width:640px;margin-bottom:52px}
+    .sub.c{margin-left:auto;margin-right:auto;text-align:center}
+    .tc{text-align:center}
+    /* fade-in */
+    .f{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+    .f.on{opacity:1;transform:none}
+    .f2{opacity:0;transform:translateY(18px);transition:opacity .6s .1s,transform .6s .1s}
+    .f2.on{opacity:1;transform:none}
+
+    /* ════ BUTTONS ════ */
+    .btn-gold{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--dark);padding:13px 30px;border-radius:50px;font-weight:800;font-size:14.5px;text-decoration:none;box-shadow:0 4px 22px rgba(201,162,39,.38);transition:transform .2s,box-shadow .2s}
+    .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,162,39,.52)}
+    .btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.2);color:#fff;padding:12px 26px;border-radius:50px;font-weight:600;font-size:14.5px;text-decoration:none;transition:all .2s}
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+
+    /* ════ 1. HERO ════ */
+    #hero{min-height:100vh;background:linear-gradient(148deg,#070f09 0%,#0b1c11 45%,#0e2615 100%);display:flex;align-items:center;padding-top:60px;overflow:hidden;position:relative}
+    .hero-blob{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px);opacity:.12}
+    .hb1{width:700px;height:700px;background:radial-gradient(circle,var(--gold),transparent);top:-200px;right:-200px}
+    .hb2{width:450px;height:450px;background:radial-gradient(circle,var(--g2),transparent);bottom:-100px;left:-100px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center;padding:64px 0}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:0}}
+    .h-eyebrow{display:inline-flex;align-items:center;gap:9px;background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.25);color:var(--gold2);padding:6px 16px;border-radius:20px;font-size:12.5px;font-weight:700;margin-bottom:24px;letter-spacing:.3px}
+    h1.ht{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:900;line-height:1.1;color:#fff;margin-bottom:20px;letter-spacing:-.5px}
+    h1.ht em{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+    .h-sub{color:rgba(255,255,255,.58);font-size:1.05rem;margin-bottom:40px;max-width:530px;line-height:1.75}
+    .h-btns{display:flex;gap:14px;flex-wrap:wrap}
+    .h-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:52px;background:rgba(255,255,255,.06);border-radius:14px;overflow:hidden}
+    .hs{background:rgba(255,255,255,.025);padding:18px 14px;text-align:center}
+    .hs-n{font-size:1.7rem;font-weight:900;color:var(--gold2)}
+    .hs-l{font-size:11px;color:rgba(255,255,255,.38);margin-top:3px}
+    .hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:900px){.hero-cards{display:none}}
+    .hc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:22px;transition:all .3s;cursor:default}
+    .hc:hover{border-color:rgba(201,162,39,.28);background:rgba(255,255,255,.07);transform:translateY(-5px)}
+    .hc-ico{font-size:26px;margin-bottom:10px}
+    .hc h4{color:#fff;font-size:13.5px;font-weight:700;margin-bottom:4px}
+    .hc p{color:rgba(255,255,255,.4);font-size:11.5px}
+    /* authored badge */
+    .author-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:50px;padding:8px 16px 8px 8px;margin-top:36px}
+    .ab-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--gold));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff}
+    .ab-text{line-height:1.3}
+    .ab-name{color:#fff;font-size:13px;font-weight:700}
+    .ab-role{color:rgba(255,255,255,.4);font-size:11px}
+
+    /* ════ 2. MARKET RESEARCH ════ */
+    #market{background:var(--gray)}
+    .comp-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+    .cc{background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 16px;font-size:13px;font-weight:700;color:var(--g1);display:flex;align-items:center;gap:7px;transition:all .2s}
+    .cc::before{content:'🌿';font-size:13px}
+    .cc:hover{border-color:var(--g1);box-shadow:0 2px 12px rgba(26,107,60,.1)}
+    .market-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px}
+    @media(max-width:700px){.market-grid{grid-template-columns:1fr}}
+    .mcard{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:26px;border-left:4px solid var(--g1);transition:box-shadow .2s}
+    body.ar .mcard{border-left:none;border-right:4px solid var(--g1)}
+    .mcard:hover{box-shadow:var(--sh)}
+    .mcard.gold{border-left-color:var(--gold)}
+    body.ar .mcard.gold{border-right-color:var(--gold)}
+    .mcard h4{font-size:14.5px;font-weight:800;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .mcard ul{list-style:none;padding:0}
+    .mcard ul li{font-size:13px;color:var(--muted);padding:6px 0 6px 20px;position:relative;border-bottom:1px solid #f0f5f0}
+    .mcard ul li:last-child{border-bottom:none}
+    body.ar .mcard ul li{padding-left:0;padding-right:20px}
+    .mcard ul li::before{content:'';position:absolute;left:0;top:14px;width:7px;height:7px;border-radius:50%;background:var(--g1)}
+    .mcard.gold ul li::before{background:var(--gold)}
+    body.ar .mcard ul li::before{left:auto;right:0}
+    .ct-wrap{overflow-x:auto;border-radius:var(--r);box-shadow:var(--sh);margin-bottom:36px}
+    table.ct{width:100%;border-collapse:collapse}
+    table.ct thead{background:var(--g1)}
+    table.ct thead th{color:#fff;padding:13px 18px;font-size:13px;font-weight:700;text-align:left}
+    body.ar table.ct thead th{text-align:right}
+    table.ct td{padding:12px 18px;font-size:13px;border-bottom:1px solid #e8f2e8;vertical-align:middle}
+    table.ct tbody tr:nth-child(even){background:#f7fbf7}
+    table.ct tbody tr:hover{background:#eef7ee}
+    .cn{font-weight:700;color:var(--g1)}
+    .tk{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11.5px;font-weight:700}
+    .tg{background:#dcfce7;color:#166534}
+    .ty{background:#fef9c3;color:#854d0e}
+    .tr{background:#fee2e2;color:#991b1b}
+
+    /* ════ 3. WHY THIS WEBSITE ════ */
+    #why{background:#fff}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    @media(max-width:800px){.why-grid{grid-template-columns:1fr}}
+    .why-reasons{display:flex;flex-direction:column;gap:16px}
+    .wr{display:flex;align-items:flex-start;gap:16px;background:var(--gray);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:all .25s}
+    .wr:hover{border-color:var(--g2);transform:translateX(6px);box-shadow:var(--sh)}
+    body.ar .wr:hover{transform:translateX(-6px)}
+    .wr-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:linear-gradient(135deg,var(--g3),var(--g4))}
+    .wr-text h5{font-size:14px;font-weight:800;color:var(--text);margin-bottom:3px}
+    .wr-text p{font-size:12.5px;color:var(--muted)}
+    .why-visual{background:linear-gradient(140deg,var(--dark),var(--dark2));border-radius:20px;padding:40px 36px;text-align:center}
+    .wv-icon{font-size:52px;margin-bottom:16px}
+    .wv-title{color:#fff;font-size:1.3rem;font-weight:900;margin-bottom:10px}
+    .wv-title em{color:var(--gold2);font-style:normal}
+    .wv-sub{color:rgba(255,255,255,.5);font-size:13px;margin-bottom:28px}
+    .wv-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .wvn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px;text-align:center}
+    .wvn-val{font-size:1.6rem;font-weight:900;color:var(--gold2)}
+    .wvn-l{font-size:11px;color:rgba(255,255,255,.38);margin-top:2px}
+
+    /* ════ 4. VISION ════ */
+    #vision{background:var(--gray)}
+    .vision-hero{background:linear-gradient(140deg,var(--dark),#0f2d1a 60%,#133519);border-radius:22px;padding:60px 48px;position:relative;overflow:hidden}
+    @media(max-width:640px){.vision-hero{padding:36px 24px}}
+    .vh-bg{position:absolute;inset:0;opacity:.035;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='20' cy='20' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
+    .vision-hero h2{color:#fff;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;text-align:center;margin-bottom:14px;position:relative}
+    .vision-hero h2 em{color:var(--gold2);font-style:normal}
+    .vision-hero p{color:rgba(255,255,255,.6);text-align:center;max-width:660px;margin:0 auto 44px;font-size:.97rem;position:relative}
+    .v-pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+    @media(max-width:900px){.v-pillars{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:560px){.v-pillars{grid-template-columns:repeat(2,1fr)}}
+    .vp{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--r);padding:22px 16px;text-align:center;transition:all .3s}
+    .vp:hover{background:rgba(255,255,255,.09);transform:translateY(-5px);border-color:rgba(201,162,39,.25)}
+    .vp-ico{font-size:28px;margin-bottom:10px}
+    .vp h5{color:#fff;font-size:13px;font-weight:700;margin-bottom:4px}
+    .vp p{color:rgba(255,255,255,.42);font-size:11.5px}
+
+    /* ════ 5. STRUCTURE ════ */
+    #structure{background:#fff}
+    .pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+    .pg{background:var(--gray);border:1px solid var(--border);border-radius:var(--r);padding:24px;transition:all .25s;cursor:default}
+    .pg:hover{border-color:var(--g2);transform:translateY(-4px);box-shadow:var(--shg)}
+    .pg-n{width:32px;height:32px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;margin-bottom:14px}
+    .pg h4{font-size:14.5px;font-weight:800;color:var(--text);margin-bottom:8px}
+    .pg ul{list-style:none;padding:0}
+    .pg ul li{font-size:12.5px;color:var(--muted);padding:3px 0 3px 16px;position:relative}
+    body.ar .pg ul li{padding-left:0;padding-right:16px}
+    .pg ul li::before{content:'›';position:absolute;left:0;color:var(--g1);font-weight:700;font-size:14px}
+    body.ar .pg ul li::before{left:auto;right:0}
+
+    /* ════ 6. FEATURES ════ */
+    #features{background:var(--gray)}
+    .feat-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    @media(max-width:760px){.feat-cols{grid-template-columns:1fr}}
+    .fc{border-radius:18px;padding:34px;border:1px solid}
+    .fc.ess{background:linear-gradient(160deg,#f0faf4,var(--g3));border-color:#c0dfc9}
+    .fc.pre{background:linear-gradient(160deg,#fffdf0,#fff8d6);border-color:#f0dfa0}
+    .fc-head{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+    .fc-badge{padding:4px 13px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:.3px}
+    .be{background:var(--g1);color:#fff}
+    .bp{background:var(--gold);color:var(--dark)}
+    .fc-head h3{font-size:1rem;font-weight:800;color:var(--text)}
+    .fi{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+    .fi:last-child{border-bottom:none;padding-bottom:0}
+    .fi-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+    .ig{background:rgba(26,107,60,.1)}
+    .iy{background:rgba(201,162,39,.12)}
+    .fi-t h5{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:2px}
+    .fi-t p{font-size:12px;color:var(--muted)}
+
+    /* ════ 7. DASHBOARD ════ */
+    #dashboard{background:#fff}
+    .db-shell{background:#0a1610;border-radius:20px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+    /* window chrome */
+    .db-chrome{background:#060e09;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.05)}
+    .db-dots{display:flex;gap:6px}
+    .db-dot{width:11px;height:11px;border-radius:50%}
+    .db-logo-t{color:#fff;font-weight:800;font-size:13.5px;margin-left:14px}
+    body.ar .db-logo-t{margin-left:0;margin-right:14px}
+    .db-logo-t em{color:var(--gold2);font-style:normal}
+    .db-tabs{display:flex;gap:2px}
+    .db-tab{color:rgba(255,255,255,.35);font-size:12px;padding:5px 12px;border-radius:6px;cursor:pointer;transition:all .2s}
+    .db-tab.a{background:rgba(255,255,255,.07);color:var(--gold2);font-weight:600}
+    /* layout */
+    .db-layout{display:grid;grid-template-columns:190px 1fr;min-height:420px}
+    @media(max-width:680px){.db-layout{grid-template-columns:1fr}}
+    .db-side{background:#081209;border-right:1px solid rgba(255,255,255,.04);padding:16px 12px}
+    @media(max-width:680px){.db-side{display:none}}
+    .sb{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;margin-bottom:3px;cursor:pointer;transition:all .2s}
+    .sb:hover{background:rgba(255,255,255,.05)}
+    .sb.a{background:rgba(255,255,255,.07);border-left:3px solid var(--gold)}
+    body.ar .sb.a{border-left:none;border-right:3px solid var(--gold)}
+    .sb-i{font-size:14px;opacity:.65}
+    .sb span{color:rgba(255,255,255,.5);font-size:12.5px}
+    .sb.a span{color:#fff;font-weight:600}
+    .db-main{padding:22px}
+    /* kpis */
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+    @media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    .kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:15px 14px}
+    .kpi-v{font-size:1.55rem;font-weight:900;color:#fff}
+    .kpi-l{font-size:11px;color:rgba(255,255,255,.38);margin-top:1px}
+    .kpi-d{font-size:11px;font-weight:700;margin-top:5px}
+    .up{color:#4ade80}.dn{color:#f87171}
+    /* panels */
+    .db-panels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:640px){.db-panels{grid-template-columns:1fr}}
+    .dp{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:16px}
+    .dp-h{font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px}
+    .dp-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+    .dp-row:last-child{border-bottom:none}
+    .dp-lbl{font-size:12px;color:rgba(255,255,255,.62)}
+    .dp-st{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:8px}
+    .snew{background:rgba(74,222,128,.13);color:#4ade80}
+    .spend{background:rgba(251,191,36,.13);color:#fbbf24}
+    .dp-bar{margin-bottom:9px}
+    .dp-bl{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.45);margin-bottom:3px}
+    .dp-bt{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+    .dp-bf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--g2),var(--gold2))}
+    .db-note{text-align:center;margin-top:20px;font-size:13px;color:var(--muted)}
+    .db-note strong{color:var(--g1)}
+
+    /* ════ 8. USER FLOW ════ */
+    #flow{background:var(--gray)}
+    .flow-row{display:flex;align-items:stretch;justify-content:center;flex-wrap:nowrap;gap:0;overflow-x:auto;padding-bottom:4px}
+    .fs{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:22px 16px;text-align:center;min-width:144px;max-width:168px;flex:1;transition:all .25s}
+    .fs:hover{border-color:var(--g1);transform:translateY(-5px);box-shadow:var(--shg)}
+    .fs.gold-step{border-color:var(--gold);background:linear-gradient(160deg,#fffdf0,#fff8d6)}
+    .fs-n{width:24px;height:24px;background:var(--g1);color:#fff;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+    .fs.gold-step .fs-n{background:var(--gold)}
+    .fs-ico{font-size:26px;margin-bottom:8px}
+    .fs h5{font-size:13px;font-weight:800;color:var(--text);margin-bottom:3px}
+    .fs p{font-size:11.5px;color:var(--muted)}
+    .fa{display:flex;align-items:center;padding:0 3px;flex-shrink:0}
+    .fa svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2.5}
+    body.ar .fa svg{transform:scaleX(-1)}
+    @media(max-width:860px){
+      .flow-row{flex-direction:column;align-items:center;gap:0}
+      .fs{max-width:290px;width:100%}
+      .fa{padding:3px 0}
+      .fa svg{transform:rotate(90deg)!important}
+    }
+
+    /* ════ 9. WORKFLOW ════ */
+    #workflow{background:#fff}
+    .wf-row{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-bottom:64px}
+    @media(max-width:860px){.wf-row{grid-template-columns:repeat(3,1fr);gap:16px}}
+    @media(max-width:520px){.wf-row{grid-template-columns:1fr 1fr}}
+    .wf-row::before{content:'';position:absolute;top:30px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--g1),var(--gold));z-index:0}
+    @media(max-width:860px){.wf-row::before{display:none}}
+    .wfs{text-align:center;position:relative;z-index:1;padding:0 8px}
+    .wfs-c{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px;border:3px solid var(--white);box-shadow:0 0 0 3px var(--g1)}
+    .wfs:nth-child(1) .wfs-c{background:linear-gradient(135deg,#186836,#22913f)}
+    .wfs:nth-child(2) .wfs-c{background:linear-gradient(135deg,#1e7842,#b89020);box-shadow:0 0 0 3px #c9a227}
+    .wfs:nth-child(3) .wfs-c{background:linear-gradient(135deg,#c9a227,#f0c040);box-shadow:0 0 0 3px var(--gold)}
+    .wfs:nth-child(4) .wfs-c{background:linear-gradient(135deg,#c9a227,#a07a18);box-shadow:0 0 0 3px var(--gold)}
+    .wfs:nth-child(5) .wfs-c{background:linear-gradient(135deg,#186836,#22913f)}
+    .wfs h5{font-size:13.5px;font-weight:800;color:var(--text);margin-bottom:3px}
+    .wfs p{font-size:12px;color:var(--muted)}
+
+    /* ════ 10. TIMELINE ════ */
+    #timeline{background:var(--gray)}
+    .tl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media(max-width:700px){.tl-grid{grid-template-columns:1fr}}
+    .tl{background:#fff;border-radius:var(--r);padding:24px;border:1px solid var(--border);border-top:4px solid var(--g1);transition:transform .2s}
+    .tl:nth-child(even){border-top-color:var(--gold)}
+    .tl:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+    .tl-w{font-size:11px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+    .tl h4{font-size:14.5px;font-weight:800;color:var(--text);margin-bottom:10px}
+    .tl ul{list-style:none;padding:0}
+    .tl ul li{font-size:12.5px;color:var(--muted);padding:4px 0 4px 18px;position:relative;border-bottom:1px solid #f0f5f0}
+    .tl ul li:last-child{border-bottom:none}
+    body.ar .tl ul li{padding-left:0;padding-right:18px}
+    .tl ul li::before{content:'✓';position:absolute;left:0;color:var(--g1);font-size:11px;font-weight:700;top:6px}
+    body.ar .tl ul li::before{left:auto;right:0}
+
+    /* ════ 11. OUTCOMES ════ */
+    #outcomes{background:#fff}
+    .outcomes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media(max-width:860px){.outcomes-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:540px){.outcomes-grid{grid-template-columns:1fr}}
+    .oc{background:var(--gray);border:1px solid var(--border);border-radius:var(--r);padding:28px 24px;transition:all .3s;text-align:left;position:relative;overflow:hidden}
+    body.ar .oc{text-align:right}
+    .oc::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,var(--g1),var(--g2))}
+    body.ar .oc::before{left:auto;right:0}
+    .oc:nth-child(even)::before{background:linear-gradient(to bottom,var(--gold),var(--gold2))}
+    .oc:hover{border-color:var(--g2);transform:translateY(-5px);box-shadow:var(--shg)}
+    .oc-ico{font-size:30px;margin-bottom:14px}
+    .oc h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:6px}
+    .oc p{font-size:13px;color:var(--muted);line-height:1.6}
+
+    /* ════ 12. DELIVERABLES ════ */
+    #deliverables{background:var(--gray)}
+    .dv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+    .dv{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:26px;text-align:center;transition:all .25s}
+    .dv:hover{border-color:var(--g1);transform:translateY(-5px);box-shadow:var(--shg)}
+    .dv-ico{font-size:34px;margin-bottom:13px}
+    .dv h4{font-size:14px;font-weight:800;color:var(--text);margin-bottom:6px}
+    .dv p{font-size:12.5px;color:var(--muted)}
+    .dv-ck{display:inline-block;background:var(--g3);border:1px solid var(--g4);color:var(--g1);padding:3px 11px;border-radius:10px;font-size:11.5px;font-weight:700;margin-top:12px}
+
+    /* ════ 13. CTA ════ */
+    #cta{background:linear-gradient(148deg,#060e09,#0b1c11,#0f2318)}
+    .cta-wrap{max-width:780px;margin:auto;text-align:center}
+    .cta-wrap h2{font-size:clamp(1.9rem,4vw,3.1rem);font-weight:900;color:#fff;margin-bottom:16px;letter-spacing:-.4px}
+    .cta-wrap h2 em{color:var(--gold2);font-style:normal}
+    .cta-wrap p{color:rgba(255,255,255,.57);font-size:1rem;margin-bottom:44px;max-width:580px;margin-left:auto;margin-right:auto}
+    .cta-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:44px}
+    .chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.7);padding:7px 16px;border-radius:50px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+    .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn-g2{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--dark);padding:15px 36px;border-radius:50px;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 4px 24px rgba(201,162,39,.42);transition:all .2s}
+    .btn-g2:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(201,162,39,.55)}
+    .btn-o2{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.18);color:#fff;padding:14px 30px;border-radius:50px;font-weight:600;font-size:15px;text-decoration:none;transition:all .2s}
+    .btn-o2:hover{border-color:var(--gold);color:var(--gold2)}
+
+    /* ════ FOOTER ════ */
+    footer{background:#040a06;padding:32px 28px}
+    .ft-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+    .ft-author{display:flex;align-items:center;gap:14px}
+    .ft-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--gold));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;flex-shrink:0}
+    .ft-name{color:#fff;font-size:14px;font-weight:700}
+    .ft-role{color:rgba(255,255,255,.38);font-size:12px;margin-top:1px}
+    .ft-links{display:flex;gap:12px}
+    .ft-link{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.7);padding:8px 16px;border-radius:10px;text-decoration:none;font-size:12.5px;font-weight:600;transition:all .2s}
+    .ft-link:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
+    .ft-link svg{width:16px;height:16px;fill:currentColor;flex-shrink:0}
+    .ft-copy{color:rgba(255,255,255,.2);font-size:12px;text-align:center;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.05)}
+    @media(max-width:640px){.ft-inner{flex-direction:column;text-align:center}.ft-author{flex-direction:column}}
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav>
+  <div class="nav-i">
+    <a href="#" class="logo">
+      <div class="logo-mark">🌿</div>
+      <span class="logo-t">B2B <span>Export</span> Proposal</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#market"       data-en="Research"    data-ar="البحث">Research</a></li>
+      <li><a href="#why"          data-en="Why?"         data-ar="لماذا؟">Why?</a></li>
+      <li><a href="#vision"       data-en="Vision"       data-ar="الرؤية">Vision</a></li>
+      <li><a href="#features"     data-en="Features"     data-ar="المميزات">Features</a></li>
+      <li><a href="#dashboard"    data-en="Dashboard"    data-ar="الداشبورد">Dashboard</a></li>
+      <li><a href="#flow"         data-en="User Flow"    data-ar="مسار المستخدم">User Flow</a></li>
+      <li><a href="#workflow"     data-en="Workflow"     data-ar="سير العمل">Workflow</a></li>
+      <li><a href="#outcomes"     data-en="Outcomes"     data-ar="النتائج">Outcomes</a></li>
+      <li><a href="#cta"          data-en="Contact"      data-ar="تواصل">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="toggleLang()">🌐 العربية</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════ 1. HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-blob hb1"></div>
+  <div class="hero-blob hb2"></div>
+  <div class="w hero-grid">
+    <div class="f">
+      <div class="h-eyebrow">✦ <span data-en="B2B Export Platform — Project Proposal" data-ar="منصة تصدير B2B — مقترح مشروع">B2B Export Platform — Project Proposal</span></div>
+      <h1 class="ht">
+        <span data-en="Digital Transformation" data-ar="التحول الرقمي">Digital Transformation</span><br>
+        <em data-en="Proposal for" data-ar="مقترح لـ">Proposal for</em><br>
+        <span data-en="Agricultural Export" data-ar="شركات التصدير">Agricultural Export</span><br>
+        <span data-en="Companies" data-ar="الزراعي">Companies</span>
+      </h1>
+      <p class="h-sub" data-en="Building a professional B2B platform to increase international inquiries and strengthen your digital presence in global markets." data-ar="بناء منصة B2B احترافية لزيادة الاستفسارات الدولية وتعزيز حضورك الرقمي في الأسواق العالمية.">
+        Building a professional B2B platform to increase international inquiries and strengthen your digital presence in global markets.
+      </p>
+      <div class="h-btns">
+        <a href="#vision" class="btn-gold" data-en="🚀 Explore Vision" data-ar="🚀 استكشف الرؤية">🚀 Explore Vision</a>
+        <a href="#cta" class="btn-ghost" data-en="📩 Contact Us" data-ar="📩 تواصل معنا">📩 Contact Us</a>
+      </div>
+      <div class="author-badge">
+        <div class="ab-av">Y</div>
+        <div class="ab-text">
+          <div class="ab-name">Yousef Eldbah</div>
+          <div class="ab-role">Full Stack Developer</div>
+        </div>
+      </div>
+      <div class="h-stats">
+        <div class="hs"><div class="hs-n">~6</div><div class="hs-l" data-en="Weeks Delivery" data-ar="أسابيع تسليم">Weeks Delivery</div></div>
+        <div class="hs"><div class="hs-n">8+</div><div class="hs-l" data-en="Website Pages" data-ar="صفحات">Website Pages</div></div>
+        <div class="hs"><div class="hs-n">20+</div><div class="hs-l" data-en="Features" data-ar="ميزة">Features</div></div>
+        <div class="hs"><div class="hs-n">6</div><div class="hs-l" data-en="Competitors Analyzed" data-ar="منافس حُلِّل">Competitors Analyzed</div></div>
+      </div>
+    </div>
+    <div class="hero-cards f2">
+      <div class="hc"><div class="hc-ico">🌍</div><h4 data-en="Export Markets Map" data-ar="خريطة أسواق التصدير">Export Markets Map</h4><p data-en="Interactive world map" data-ar="خريطة عالمية تفاعلية">Interactive world map</p></div>
+      <div class="hc"><div class="hc-ico">📦</div><h4 data-en="Product Catalog" data-ar="كتالوج المنتجات">Product Catalog</h4><p data-en="PDF download ready" data-ar="جاهز للتحميل PDF">PDF download ready</p></div>
+      <div class="hc"><div class="hc-ico">🏅</div><h4 data-en="Certifications" data-ar="الشهادات الدولية">Certifications</h4><p data-en="ISO · HACCP · BRC · GlobalGAP" data-ar="ISO · HACCP · BRC · GlobalGAP">ISO · HACCP · BRC · GlobalGAP</p></div>
+      <div class="hc"><div class="hc-ico">📊</div><h4 data-en="Admin Dashboard" data-ar="لوحة التحكم">Admin Dashboard</h4><p data-en="Full CMS — no coding needed" data-ar="تحكم كامل بدون كود">Full CMS — no coding needed</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 2. MARKET RESEARCH ══════════════ -->
+<section id="market">
+  <div class="w">
+    <div class="f tc">
+      <span class="tag">Market Research</span>
+      <h2 class="st"><em data-en="Market Research" data-ar="بحث السوق">Market Research</em> <span data-en="& Competitor Analysis" data-ar="وتحليل المنافسين">&amp; Competitor Analysis</span></h2>
+      <p class="sub c" data-en="We reviewed 6 leading agricultural export companies to identify gaps and build a stronger, smarter platform." data-ar="راجعنا 6 شركات تصدير زراعي رائدة لتحديد الثغرات وبناء منصة أقوى وأكثر ذكاءً.">We reviewed 6 leading agricultural export companies to identify gaps and build a stronger, smarter platform.</p>
+    </div>
+    <div class="f">
+      <p style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.6px" data-en="Competitors Reviewed" data-ar="المنافسون الذين تمت مراجعتهم">Competitors Reviewed</p>
+      <div class="comp-chips">
+        <div class="cc">Agro Green</div><div class="cc">Rivva Foods</div><div class="cc">Bezrah Export</div>
+        <div class="cc">ALFAFrost</div><div class="cc">Levant Frozen Foods</div><div class="cc">Elhegaz Farm</div>
+      </div>
+    </div>
+    <div class="ct-wrap f">
+      <table class="ct">
+        <thead><tr>
+          <th data-en="Company" data-ar="الشركة">Company</th>
+          <th data-en="Strength" data-ar="نقطة قوة">Strength</th>
+          <th data-en="Weakness" data-ar="نقطة ضعف">Weakness</th>
+          <th data-en="Our Advantage" data-ar="ميزتنا">Our Advantage</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="cn">Agro Green</td><td><span class="tk tg" data-en="Good product presentation" data-ar="عرض منتجات جيد">Good product presentation</span></td><td><span class="tk tr" data-en="No SEO system" data-ar="لا نظام SEO">No SEO system</span></td><td data-en="Full SEO dashboard + structured data" data-ar="لوحة SEO كاملة + بيانات منظمة">Full SEO dashboard + structured data</td></tr>
+          <tr><td class="cn">Bezrah Export</td><td><span class="tk tg" data-en="Wide product range" data-ar="تشكيلة واسعة">Wide product range</span></td><td><span class="tk tr" data-en="Poor mobile experience" data-ar="تجربة موبايل ضعيفة">Poor mobile experience</span></td><td data-en="Mobile-first responsive design" data-ar="تصميم Mobile-First احترافي">Mobile-first responsive design</td></tr>
+          <tr><td class="cn">Rivva Foods</td><td><span class="tk tg" data-en="Strong branding" data-ar="هوية بصرية قوية">Strong branding</span></td><td><span class="tk ty" data-en="No inquiry system" data-ar="لا نظام استفسار">No inquiry system</span></td><td data-en="Built-in quotation & CRM system" data-ar="نظام عروض أسعار وCRM مدمج">Built-in quotation &amp; CRM system</td></tr>
+          <tr><td class="cn">ALFAFrost</td><td><span class="tk tg" data-en="Good product catalog" data-ar="كتالوج جيد">Good product catalog</span></td><td><span class="tk tr" data-en="No admin dashboard" data-ar="لا لوحة تحكم">No admin dashboard</span></td><td data-en="Full-featured admin dashboard" data-ar="لوحة تحكم متكاملة">Full-featured admin dashboard</td></tr>
+          <tr><td class="cn">Levant Frozen Foods</td><td><span class="tk tg" data-en="Active content" data-ar="محتوى نشط">Active content</span></td><td><span class="tk ty" data-en="English only" data-ar="إنجليزي فقط">English only</span></td><td data-en="Full Arabic + English bilingual platform" data-ar="منصة ثنائية اللغة كاملة">Full Arabic + English bilingual platform</td></tr>
+          <tr><td class="cn">Elhegaz Farm</td><td><span class="tk tg" data-en="Detailed about section" data-ar="قسم تعريفي مفصّل">Detailed about section</span></td><td><span class="tk tr" data-en="No analytics" data-ar="لا إحصائيات">No analytics</span></td><td data-en="Built-in analytics & performance tracking" data-ar="إحصائيات وتتبع أداء مدمجان">Built-in analytics &amp; performance tracking</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="market-grid f">
+      <div class="mcard">
+        <h4>🔎 <span data-en="Key Findings" data-ar="النتائج الرئيسية">Key Findings</span></h4>
+        <ul>
+          <li data-en="Most competitors focus mainly on product presentation" data-ar="معظم المنافسين يركزون على عرض المنتجات فقط">Most competitors focus mainly on product presentation</li>
+          <li data-en="Limited SEO implementation across all platforms" data-ar="تطبيق SEO محدود في جميع المنصات">Limited SEO implementation across all platforms</li>
+          <li data-en="Limited or no lead generation systems" data-ar="أنظمة توليد عملاء محدودة أو معدومة">Limited or no lead generation systems</li>
+          <li data-en="Few websites provide downloadable catalogs" data-ar="قليل من المواقع توفر كتالوجات قابلة للتحميل">Few websites provide downloadable catalogs</li>
+          <li data-en="Most platforms lack advanced dashboard capabilities" data-ar="معظم المنصات تفتقر لإمكانيات لوحة تحكم متقدمة">Most platforms lack advanced dashboard capabilities</li>
+        </ul>
+      </div>
+      <div class="mcard gold">
+        <h4>🎯 <span data-en="Our Opportunities" data-ar="فرصنا التنافسية">Our Opportunities</span></h4>
+        <ul>
+          <li data-en="Strong SEO implementation from day one" data-ar="تطبيق SEO قوي من اليوم الأول">Strong SEO implementation from day one</li>
+          <li data-en="Better inquiry & lead management system" data-ar="نظام أفضل لإدارة الاستفسارات والعملاء المحتملين">Better inquiry &amp; lead management system</li>
+          <li data-en="Advanced content management dashboard" data-ar="لوحة إدارة محتوى متقدمة">Advanced content management dashboard</li>
+          <li data-en="Improved international buyer experience" data-ar="تجربة محسّنة للمشترين الدوليين">Improved international buyer experience</li>
+          <li data-en="Full Arabic + English bilingual platform" data-ar="منصة ثنائية اللغة عربي + إنجليزي">Full Arabic + English bilingual platform</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 3. WHY THIS WEBSITE? ══════════════ -->
+<section id="why">
+  <div class="w">
+    <div class="why-grid">
+      <div class="f">
+        <span class="tag" data-en="The Business Case" data-ar="مبررات الاستثمار">The Business Case</span>
+        <h2 class="st"><em data-en="Why This" data-ar="لماذا هذا">Why This</em> <span data-en="Website?" data-ar="الموقع؟">Website?</span></h2>
+        <p class="sub" data-en="Your clients need to understand the value before they invest. This platform is designed to solve real business problems." data-ar="عملاؤك يحتاجون لفهم القيمة قبل أن يستثمروا. هذه المنصة مصممة لحل مشاكل أعمال حقيقية.">Your clients need to understand the value before they invest. This platform is designed to solve real business problems.</p>
+        <div class="why-reasons">
+          <div class="wr f2"><div class="wr-ico">📩</div><div class="wr-text"><h5 data-en="Increase International Inquiries" data-ar="زيادة الاستفسارات الدولية">Increase International Inquiries</h5><p data-en="Dedicated inquiry & quotation system captures leads 24/7" data-ar="نظام استفسار وعروض أسعار مخصص يلتقط العملاء على مدار الساعة">Dedicated inquiry &amp; quotation system captures leads 24/7</p></div></div>
+          <div class="wr f2"><div class="wr-ico">🤝</div><div class="wr-text"><h5 data-en="Build Trust with Global Buyers" data-ar="بناء الثقة مع المشترين الدوليين">Build Trust with Global Buyers</h5><p data-en="Certifications, quality proof, and professional presentation" data-ar="شهادات وإثبات جودة وعرض احترافي">Certifications, quality proof, and professional presentation</p></div></div>
+          <div class="wr f2"><div class="wr-ico">📱</div><div class="wr-text"><h5 data-en="Reduce Dependency on Social Media" data-ar="تقليل الاعتماد على السوشيال ميديا">Reduce Dependency on Social Media</h5><p data-en="Own your platform — no algorithm changes affect your visibility" data-ar="امتلك منصتك — لا تغييرات خوارزمية تؤثر على ظهورك">Own your platform — no algorithm changes affect your visibility</p></div></div>
+          <div class="wr f2"><div class="wr-ico">🔍</div><div class="wr-text"><h5 data-en="Improve Search Engine Visibility" data-ar="تحسين الظهور في محركات البحث">Improve Search Engine Visibility</h5><p data-en="SEO-first architecture to attract buyers searching on Google" data-ar="بنية SEO-First لاستقطاب المشترين الباحثين على جوجل">SEO-first architecture to attract buyers searching on Google</p></div></div>
+          <div class="wr f2"><div class="wr-ico">📈</div><div class="wr-text"><h5 data-en="Support Long-Term Business Growth" data-ar="دعم النمو التجاري على المدى البعيد">Support Long-Term Business Growth</h5><p data-en="A scalable platform that grows with your business" data-ar="منصة قابلة للتوسع تنمو مع أعمالك">A scalable platform that grows with your business</p></div></div>
+        </div>
+      </div>
+      <div class="f2">
+        <div class="why-visual">
+          <div class="wv-icon">🚀</div>
+          <div class="wv-title"><em data-en="ROI-Focused" data-ar="تركيز على العائد">ROI-Focused</em> <span data-en="Platform" data-ar="منصة">Platform</span></div>
+          <div class="wv-sub" data-en="Every feature is designed to generate measurable business results" data-ar="كل ميزة مصممة لتوليد نتائج أعمال قابلة للقياس">Every feature is designed to generate measurable business results</div>
+          <div class="wv-nums">
+            <div class="wvn"><div class="wvn-val">↑ 3×</div><div class="wvn-l" data-en="More Inquiries" data-ar="استفسارات أكثر">More Inquiries</div></div>
+            <div class="wvn"><div class="wvn-val">24/7</div><div class="wvn-l" data-en="Lead Capture" data-ar="التقاط العملاء">Lead Capture</div></div>
+            <div class="wvn"><div class="wvn-val">∞</div><div class="wvn-l" data-en="Scalability" data-ar="قابلية التوسع">Scalability</div></div>
+            <div class="wvn"><div class="wvn-val">0</div><div class="wvn-l" data-en="Coding to manage" data-ar="كود للإدارة">Coding to manage</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 4. VISION ══════════════ -->
+<section id="vision">
+  <div class="w">
+    <div class="f tc" style="margin-bottom:36px">
+      <span class="tag" data-en="The Vision" data-ar="الرؤية">The Vision</span>
+      <h2 class="st">What We Are <em>Building</em></h2>
+      <p class="sub c" data-en="A complete B2B export platform designed to showcase products professionally, generate export inquiries, and support long-term business growth." data-ar="منصة تصدير B2B متكاملة مصممة لعرض المنتجات باحترافية وتوليد استفسارات التصدير ودعم النمو التجاري على المدى البعيد.">A complete B2B export platform designed to showcase products professionally, generate export inquiries, and support long-term business growth.</p>
+    </div>
+    <div class="vision-hero f">
+      <div class="vh-bg"></div>
+      <h2><em data-en="One Platform." data-ar="منصة واحدة.">One Platform.</em> <span data-en="Total Digital Presence." data-ar="حضور رقمي كامل.">Total Digital Presence.</span></h2>
+      <p data-en="From showcasing products to managing inquiries — from SEO to analytics — everything your export business needs in one place." data-ar="من عرض المنتجات إلى إدارة الاستفسارات — ومن SEO إلى الإحصائيات — كل ما يحتاجه عملك التصديري في مكان واحد.">From showcasing products to managing inquiries — from SEO to analytics — everything your export business needs in one place.</p>
+      <div class="v-pillars">
+        <div class="vp"><div class="vp-ico">🏢</div><h5 data-en="Build Trust" data-ar="بناء الثقة">Build Trust</h5><p data-en="Certs & quality proof" data-ar="شهادات وإثبات جودة">Certs &amp; quality proof</p></div>
+        <div class="vp"><div class="vp-ico">🌍</div><h5 data-en="Reach Global" data-ar="الوصول العالمي">Reach Global</h5><p data-en="Interactive export map" data-ar="خريطة تصدير تفاعلية">Interactive export map</p></div>
+        <div class="vp"><div class="vp-ico">📈</div><h5 data-en="Generate Leads" data-ar="توليد العملاء">Generate Leads</h5><p data-en="Inquiry & quotation system" data-ar="نظام استفسار وعروض">Inquiry &amp; quotation</p></div>
+        <div class="vp"><div class="vp-ico">⚙️</div><h5 data-en="Easy Management" data-ar="إدارة سهلة">Easy Management</h5><p data-en="No-code dashboard" data-ar="لوحة بدون كود">No-code dashboard</p></div>
+        <div class="vp"><div class="vp-ico">🔍</div><h5 data-en="SEO Visibility" data-ar="ظهور في SEO">SEO Visibility</h5><p data-en="Rank globally on Google" data-ar="تصدّر جوجل دولياً">Rank globally on Google</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 5. STRUCTURE ══════════════ -->
+<section id="structure">
+  <div class="w">
+    <div class="f tc">
+      <span class="tag" data-en="Website Structure" data-ar="هيكل الموقع">Website Structure</span>
+      <h2 class="st"><em data-en="8 Purpose-Built" data-ar="8 صفحات">8 Purpose-Built</em> <span data-en="Pages" data-ar="مصممة بهدف">Pages</span></h2>
+      <p class="sub c" data-en="Each page is carefully designed to move international buyers from discovery to inquiry." data-ar="كل صفحة مصممة بعناية لتحريك المشترين من الاكتشاف إلى الاستفسار.">Each page is carefully designed to move international buyers from discovery to inquiry.</p>
+    </div>
+    <div class="pg-grid f">
+      <div class="pg"><div class="pg-n">01</div><h4 data-en="Home Page" data-ar="الصفحة الرئيسية">Home Page</h4><ul><li data-en="Hero + CTA" data-ar="Hero + CTA">Hero + CTA</li><li data-en="Featured products" data-ar="المنتجات المميزة">Featured products</li><li data-en="Certifications preview" data-ar="معاينة الشهادات">Certifications preview</li><li data-en="Testimonials & news" data-ar="الشهادات والأخبار">Testimonials &amp; news</li></ul></div>
+      <div class="pg"><div class="pg-n">02</div><h4 data-en="About Us" data-ar="من نحن">About Us</h4><ul><li data-en="Company story" data-ar="قصة الشركة">Company story</li><li data-en="Vision & Mission" data-ar="الرؤية والرسالة">Vision &amp; Mission</li><li data-en="Factory overview" data-ar="نظرة على المصنع">Factory overview</li><li data-en="Production lines" data-ar="خطوط الإنتاج">Production lines</li></ul></div>
+      <div class="pg"><div class="pg-n">03</div><h4 data-en="Products" data-ar="المنتجات">Products</h4><ul><li data-en="Category filtering" data-ar="تصفية حسب الفئة">Category filtering</li><li data-en="Product search" data-ar="بحث المنتجات">Product search</li><li data-en="PDF catalog download" data-ar="تحميل كتالوج PDF">PDF catalog download</li><li data-en="Quotation request" data-ar="طلب عرض سعر">Quotation request</li></ul></div>
+      <div class="pg"><div class="pg-n">04</div><h4 data-en="Quality & Certifications" data-ar="الجودة والشهادات">Quality &amp; Certifications</h4><ul><li data-en="ISO / HACCP / BRC" data-ar="ISO / HACCP / BRC">ISO / HACCP / BRC</li><li data-en="Global GAP" data-ar="Global GAP">Global GAP</li><li data-en="Document downloads" data-ar="تحميل المستندات">Document downloads</li></ul></div>
+      <div class="pg"><div class="pg-n">05</div><h4 data-en="Export Markets" data-ar="أسواق التصدير">Export Markets</h4><ul><li data-en="Interactive world map" data-ar="خريطة عالمية تفاعلية">Interactive world map</li><li data-en="Export regions" data-ar="مناطق التصدير">Export regions</li><li data-en="Countries served" data-ar="الدول المخدومة">Countries served</li></ul></div>
+      <div class="pg"><div class="pg-n">06</div><h4 data-en="Gallery" data-ar="المعرض">Gallery</h4><ul><li data-en="Factory photos" data-ar="صور المصنع">Factory photos</li><li data-en="Production videos" data-ar="فيديوهات الإنتاج">Production videos</li><li data-en="Farm images" data-ar="صور المزرعة">Farm images</li></ul></div>
+      <div class="pg"><div class="pg-n">07</div><h4 data-en="Blog & News" data-ar="المدونة والأخبار">Blog &amp; News</h4><ul><li data-en="Industry articles" data-ar="مقالات الصناعة">Industry articles</li><li data-en="Seasonal updates" data-ar="التحديثات الموسمية">Seasonal updates</li><li data-en="SEO content hub" data-ar="مركز محتوى SEO">SEO content hub</li></ul></div>
+      <div class="pg"><div class="pg-n">08</div><h4 data-en="Contact Us" data-ar="تواصل معنا">Contact Us</h4><ul><li data-en="Contact & inquiry forms" data-ar="نماذج التواصل والاستفسار">Contact &amp; inquiry forms</li><li data-en="WhatsApp integration" data-ar="تكامل واتساب">WhatsApp integration</li><li data-en="Google Maps" data-ar="خرائط جوجل">Google Maps</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 6. FEATURES ══════════════ -->
+<section id="features">
+  <div class="w">
+    <div class="f tc">
+      <span class="tag" data-en="Platform Features" data-ar="مميزات المنصة">Platform Features</span>
+      <h2 class="st"><em data-en="Core" data-ar="الميزات">Core</em> <span data-en="& Premium Features" data-ar="الأساسية والمتقدمة">&amp; Premium Features</span></h2>
+      <p class="sub c" data-en="A comprehensive feature set covering lead generation, content management, SEO, and analytics." data-ar="مجموعة شاملة من المميزات تغطي توليد العملاء وإدارة المحتوى وSEO والإحصائيات.">A comprehensive feature set covering lead generation, content management, SEO, and analytics.</p>
+    </div>
+    <div class="feat-cols f">
+      <div class="fc ess">
+        <div class="fc-head"><span class="fc-badge be" data-en="Essential" data-ar="أساسي">Essential</span><h3 data-en="Core Features" data-ar="الميزات الأساسية">Core Features</h3></div>
+        <div class="fi"><div class="fi-ico ig">📱</div><div class="fi-t"><h5 data-en="Responsive Design" data-ar="تصميم متجاوب">Responsive Design</h5><p data-en="Optimized for mobile, tablet & desktop" data-ar="محسّن لجميع الأجهزة">Optimized for mobile, tablet &amp; desktop</p></div></div>
+        <div class="fi"><div class="fi-ico ig">🌐</div><div class="fi-t"><h5 data-en="Multi-language (AR/EN)" data-ar="تعدد اللغات">Multi-language (AR/EN)</h5><p data-en="Full RTL Arabic + English support" data-ar="دعم كامل للعربية مع RTL والإنجليزية">Full RTL Arabic + English support</p></div></div>
+        <div class="fi"><div class="fi-ico ig">📦</div><div class="fi-t"><h5 data-en="Product Management" data-ar="إدارة المنتجات">Product Management</h5><p data-en="Add, edit & manage products easily" data-ar="إضافة وتعديل وإدارة المنتجات بسهولة">Add, edit &amp; manage products easily</p></div></div>
+        <div class="fi"><div class="fi-ico ig">📩</div><div class="fi-t"><h5 data-en="Contact & Inquiry Forms" data-ar="نماذج التواصل والاستفسار">Contact &amp; Inquiry Forms</h5><p data-en="Lead capture with dashboard alerts" data-ar="التقاط العملاء مع تنبيهات اللوحة">Lead capture with dashboard alerts</p></div></div>
+        <div class="fi"><div class="fi-ico ig">🔍</div><div class="fi-t"><h5 data-en="SEO Optimization" data-ar="تحسين SEO">SEO Optimization</h5><p data-en="Meta tags, sitemap & structured data" data-ar="ميتا تاجز وخريطة الموقع وبيانات منظمة">Meta tags, sitemap &amp; structured data</p></div></div>
+      </div>
+      <div class="fc pre">
+        <div class="fc-head"><span class="fc-badge bp" data-en="Premium" data-ar="متقدم">Premium</span><h3 data-en="Premium Features" data-ar="الميزات المتقدمة">Premium Features</h3></div>
+        <div class="fi"><div class="fi-ico iy">📄</div><div class="fi-t"><h5 data-en="PDF Catalogs" data-ar="كتالوجات PDF">PDF Catalogs</h5><p data-en="Downloadable per product or category" data-ar="قابل للتحميل لكل منتج أو فئة">Downloadable per product or category</p></div></div>
+        <div class="fi"><div class="fi-ico iy">⭐</div><div class="fi-t"><h5 data-en="Featured Products System" data-ar="نظام المنتجات المميزة">Featured Products System</h5><p data-en="Highlight top products on homepage" data-ar="إبراز أفضل المنتجات على الصفحة الرئيسية">Highlight top products on homepage</p></div></div>
+        <div class="fi"><div class="fi-ico iy">🗺️</div><div class="fi-t"><h5 data-en="Export Markets Map" data-ar="خريطة أسواق التصدير">Export Markets Map</h5><p data-en="Visual interactive world map" data-ar="خريطة عالمية مرئية تفاعلية">Visual interactive world map</p></div></div>
+        <div class="fi"><div class="fi-ico iy">📊</div><div class="fi-t"><h5 data-en="Analytics Dashboard" data-ar="لوحة الإحصائيات">Analytics Dashboard</h5><p data-en="Visitors, product views & inquiry stats" data-ar="إحصائيات الزوار والمنتجات والاستفسارات">Visitors, product views &amp; inquiry stats</p></div></div>
+        <div class="fi"><div class="fi-ico iy">💌</div><div class="fi-t"><h5 data-en="Newsletter Subscription" data-ar="الاشتراك في النشرة">Newsletter Subscription</h5><p data-en="Collect & manage buyer email lists" data-ar="جمع وإدارة قوائم بريد المشترين">Collect &amp; manage buyer email lists</p></div></div>
+        <div class="fi"><div class="fi-ico iy">🎬</div><div class="fi-t"><h5 data-en="Video Gallery" data-ar="معرض الفيديو">Video Gallery</h5><p data-en="Factory tours & production videos" data-ar="جولات المصنع وفيديوهات الإنتاج">Factory tours &amp; production videos</p></div></div>
+        <div class="fi"><div class="fi-ico iy">🛠️</div><div class="fi-t"><h5 data-en="SEO Management Dashboard" data-ar="لوحة إدارة SEO">SEO Management Dashboard</h5><p data-en="Control all SEO settings without coding" data-ar="التحكم في جميع إعدادات SEO بدون كود">Control all SEO settings without coding</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 7. DASHBOARD PREVIEW ══════════════ -->
+<section id="dashboard">
+  <div class="w">
+    <div class="f tc">
+      <span class="tag" data-en="Admin Dashboard" data-ar="لوحة التحكم">Admin Dashboard</span>
+      <h2 class="st"><em data-en="Full Control." data-ar="تحكم كامل.">Full Control.</em> <span data-en="No Developer Needed." data-ar="بدون مطور.">No Developer Needed.</span></h2>
+      <p class="sub c" data-en="Manage products, inquiries, SEO, blog, and content — all from one powerful dashboard without touching code." data-ar="إدارة المنتجات والاستفسارات وSEO والمدونة والمحتوى — كل ذلك من لوحة تحكم واحدة قوية بدون لمس الكود.">Manage products, inquiries, SEO, blog, and content — all from one powerful dashboard without touching code.</p>
+    </div>
+    <div class="db-shell f">
+      <div class="db-chrome">
+        <div style="display:flex;align-items:center">
+          <div class="db-dots"><div class="db-dot" style="background:#ff5f56"></div><div class="db-dot" style="background:#ffbd2e;margin:0 5px"></div><div class="db-dot" style="background:#27c93f"></div></div>
+          <span class="db-logo-t">B2B Export <em>Admin</em></span>
+        </div>
+        <div class="db-tabs">
+          <span class="db-tab a" data-en="Dashboard" data-ar="الرئيسية">Dashboard</span>
+          <span class="db-tab" data-en="Products" data-ar="المنتجات">Products</span>
+          <span class="db-tab" data-en="Inquiries" data-ar="الاستفسارات">Inquiries</span>
+          <span class="db-tab" data-en="SEO" data-ar="SEO">SEO</span>
+          <span class="db-tab" data-en="Blog" data-ar="المدونة">Blog</span>
+        </div>
+      </div>
+      <div class="db-layout">
+        <div class="db-side">
+          <div class="sb a"><span class="sb-i">📊</span><span data-en="Analytics" data-ar="الإحصائيات">Analytics</span></div>
+          <div class="sb"><span class="sb-i">📦</span><span data-en="Products" data-ar="المنتجات">Products</span></div>
+          <div class="sb"><span class="sb-i">📩</span><span data-en="Inquiries" data-ar="الاستفسارات">Inquiries</span></div>
+          <div class="sb"><span class="sb-i">🔍</span><span data-en="SEO" data-ar="إدارة SEO">SEO</span></div>
+          <div class="sb"><span class="sb-i">📰</span><span data-en="Blog" data-ar="المدونة">Blog</span></div>
+          <div class="sb"><span class="sb-i">🏅</span><span data-en="Certificates" data-ar="الشهادات">Certificates</span></div>
+          <div class="sb"><span class="sb-i">🖼️</span><span data-en="Gallery" data-ar="المعرض">Gallery</span></div>
+          <div class="sb"><span class="sb-i">⚙️</span><span data-en="Settings" data-ar="الإعدادات">Settings</span></div>
+        </div>
+        <div class="db-main">
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-v">1,284</div><div class="kpi-l" data-en="Monthly Visitors" data-ar="زوار الشهر">Monthly Visitors</div><div class="kpi-d up">↑ 18% this month</div></div>
+            <div class="kpi"><div class="kpi-v">47</div><div class="kpi-l" data-en="New Inquiries" data-ar="استفسارات جديدة">New Inquiries</div><div class="kpi-d up">↑ 12 this week</div></div>
+            <div class="kpi"><div class="kpi-v">86</div><div class="kpi-l" data-en="Active Products" data-ar="منتج نشط">Active Products</div><div class="kpi-d up">↑ 4 added</div></div>
+            <div class="kpi"><div class="kpi-v">23</div><div class="kpi-l" data-en="Countries Reached" data-ar="دولة وصلنا إليها">Countries Reached</div><div class="kpi-d up">↑ 3 new</div></div>
+          </div>
+          <div class="db-panels">
+            <div class="dp">
+              <div class="dp-h" data-en="Recent Inquiries" data-ar="أحدث الاستفسارات">Recent Inquiries</div>
+              <div class="dp-row"><span class="dp-lbl">Ahmed Al-Rashid</span><span class="dp-st snew" data-en="New" data-ar="جديد">New</span></div>
+              <div class="dp-row"><span class="dp-lbl">Marco Bianchi</span><span class="dp-st spend" data-en="Pending" data-ar="قيد المراجعة">Pending</span></div>
+              <div class="dp-row"><span class="dp-lbl">Li Wei Trading Co.</span><span class="dp-st snew" data-en="New" data-ar="جديد">New</span></div>
+              <div class="dp-row"><span class="dp-lbl">Fatima Al-Zahra</span><span class="dp-st spend" data-en="Pending" data-ar="قيد المراجعة">Pending</span></div>
+            </div>
+            <div class="dp">
+              <div class="dp-h" data-en="Top Products Viewed" data-ar="أكثر المنتجات مشاهدة">Top Products Viewed</div>
+              <div class="dp-bar"><div class="dp-bl"><span data-en="Frozen Strawberries" data-ar="فراولة مجمدة">Frozen Strawberries</span><span>342</span></div><div class="dp-bt"><div class="dp-bf" style="width:88%"></div></div></div>
+              <div class="dp-bar"><div class="dp-bl"><span data-en="Green Beans" data-ar="فاصوليا خضراء">Green Beans</span><span>218</span></div><div class="dp-bt"><div class="dp-bf" style="width:56%"></div></div></div>
+              <div class="dp-bar"><div class="dp-bl"><span data-en="Mixed Vegetables" data-ar="خضروات مشكلة">Mixed Vegetables</span><span>196</span></div><div class="dp-bt"><div class="dp-bf" style="width:50%"></div></div></div>
+              <div class="dp-bar"><div class="dp-bl"><span data-en="IQF Mango" data-ar="مانجو IQF">IQF Mango</span><span>154</span></div><div class="dp-bt"><div class="dp-bf" style="width:39%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="db-note f2" data-en="Visual preview — the final dashboard will be fully functional and customized to your workflow." data-ar="معاينة بصرية — اللوحة النهائية ستكون وظيفية بالكامل ومخصصة لسير عملك.">Visual preview — the final dashboard will be <strong>fully functional</strong> and customized to your workflow.</p>
+  </div>
+</section>
+
+<!-- ══════════════ 8. USER FLOW ══════════════ -->
+<section id="flow">
+  <div class="w">
+    <div class="f tc">
+      <span class="tag" data-en="Conversion Strategy" data-ar="استراتيجية التحويل">Conversion Strategy</span>
+      <h2 class="st"><em data-en="Visitor" data-ar="زائر">Visitor</em> <span data-en="→ Export Opportunity" data-ar="→ فرصة تصدير">→ Export Opportunity</span></h2>
+      <p class="sub c" data-en="Every page element guides the international buyer toward submitting a quotation request." data-ar="كل عنصر في الصفحة يوجّه المشتري الدولي نحو تقديم طلب عرض سعر.">Every page element guides the international buyer toward submitting a quotation request.</p>
+    </div>
+    <div class="flow-row f">
+      <div class="fs"><div class="fs-n">1</div><div class="fs-ico">🌐</div><h5 data-en="Visitor" data-ar="زائر">Visitor</h5><p data-en="Lands on homepage" data-ar="يصل للصفحة الرئيسية">Lands on homepage</p></div>
+      <div class="fa"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fs"><div class="fs-n">2</div><div class="fs-ico">🔍</div><h5 data-en="Explore Products" data-ar="استكشاف المنتجات">Explore Products</h5><p data-en="Browses catalog" data-ar="يتصفح الكتالوج">Browses catalog</p></div>
+      <div class="fa"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fs"><div class="fs-n">3</div><div class="fs-ico">📋</div><h5 data-en="View Specifications" data-ar="عرض المواصفات">View Specifications</h5><p data-en="Reviews product details" data-ar="يراجع تفاصيل المنتج">Reviews product details</p></div>
+      <div class="fa"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fs"><div class="fs-n">4</div><div class="fs-ico">📩</div><h5 data-en="Request Quotation" data-ar="طلب عرض سعر">Request Quotation</h5><p data-en="Submits inquiry form" data-ar="يرسل نموذج الاستفسار">Submits inquiry form</p></div>
+      <div class="fa"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fs"><div class="fs-n">5</div><div class="fs-ico">👨‍💼</div><h5 data-en="Sales Follow-up" data-ar="متابعة فريق المبيعات">Sales Follow-up</h5><p data-en="Team reviews inquiry" data-ar="الفريق يراجع الاستفسار">Team reviews inquiry</p></div>
+      <div class="fa"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fs gold-step"><div class="fs-n">6</div><div class="fs-ico">🤝</div><h5 data-en="Export Opportunity" data-ar="فرصة تصدير">Export Opportunity</h5><p data-en="Deal is created" data-ar="يتم إنشاء صفقة">Deal is created</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 9. WORKFLOW ══════════════ -->
+<section id="workflow">
+  <div class="w">
+    <div class="f tc">
+      <span class="tag" data-en="Project Workflow" data-ar="سير العمل">Project Workflow</span>
+      <h2 class="st"><em data-en="How We" data-ar="كيف">How We</em> <span data-en="Build It" data-ar="نبنيه">Build It</span></h2>
+      <p class="sub c" data-en="A structured 5-phase process ensuring quality delivery — from discovery to launch." data-ar="عملية منظمة من 5 مراحل تضمن التسليم بجودة عالية — من الاكتشاف إلى الإطلاق.">A structured 5-phase process ensuring quality delivery — from discovery to launch.</p>
+    </div>
+    <div class="wf-row f">
+      <div class="wfs"><div class="wfs-c">🔎</div><h5 data-en="Discovery" data-ar="الاستكشاف">Discovery</h5><p data-en="Goals & requirements" data-ar="الأهداف والمتطلبات">Goals &amp; requirements</p></div>
+      <div class="wfs"><div class="wfs-c">🎨</div><h5 data-en="UI/UX Design" data-ar="تصميم UI/UX">UI/UX Design</h5><p data-en="Prototypes & approval" data-ar="نماذج والموافقة">Prototypes &amp; approval</p></div>
+      <div class="wfs"><div class="wfs-c">💻</div><h5 data-en="Development" data-ar="التطوير">Development</h5><p data-en="Frontend & backend" data-ar="الواجهة والباك إند">Frontend &amp; backend</p></div>
+      <div class="wfs"><div class="wfs-c">🧪</div><h5 data-en="Testing" data-ar="الاختبار">Testing</h5><p data-en="QA & SEO review" data-ar="مراجعة الجودة وSEO">QA &amp; SEO review</p></div>
+      <div class="wfs"><div class="wfs-c">🚀</div><h5 data-en="Launch" data-ar="الإطلاق">Launch</h5><p data-en="Deploy & training" data-ar="النشر والتدريب">Deploy &amp; training</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 10. TIMELINE ══════════════ -->
+<section id="timeline">
+  <div class="w">
+    <div class="f tc">
+      <span class="tag gold" data-en="Delivery Timeline" data-ar="الجدول الزمني">Delivery Timeline</span>
+      <h2 class="st"><em data-en="Up to 6-Week" data-ar="حتى 6 أسابيع">Up to 6-Week</em> <span data-en="Delivery Plan" data-ar="خطة تسليم">Delivery Plan</span></h2>
+      <p class="sub c" data-en="A milestone-driven schedule with clear deliverables at each phase." data-ar="جدول بمعالم محددة مع مخرجات واضحة في كل مرحلة.">A milestone-driven schedule with clear deliverables at each phase.</p>
+    </div>
+    <div class="tl-grid f">
+      <div class="tl"><div class="tl-w" data-en="Week 1" data-ar="الأسبوع الأول">Week 1</div><h4 data-en="Discovery & Planning" data-ar="الاستكشاف والتخطيط">Discovery &amp; Planning</h4><ul><li data-en="Requirements gathering" data-ar="جمع المتطلبات">Requirements gathering</li><li data-en="Business analysis" data-ar="تحليل الأعمال">Business analysis</li><li data-en="Competitor research" data-ar="بحث المنافسين">Competitor research</li></ul></div>
+      <div class="tl"><div class="tl-w" data-en="Week 2" data-ar="الأسبوع الثاني">Week 2</div><h4 data-en="UI/UX Design" data-ar="تصميم UI/UX">UI/UX Design</h4><ul><li data-en="Wireframe creation" data-ar="إنشاء الإطارات">Wireframe creation</li><li data-en="Visual identity design" data-ar="تصميم الهوية البصرية">Visual identity design</li><li data-en="Desktop & mobile layouts" data-ar="تخطيطات ديسكتوب وموبايل">Desktop &amp; mobile layouts</li></ul></div>
+      <div class="tl"><div class="tl-w" data-en="Week 3" data-ar="الأسبوع الثالث">Week 3</div><h4 data-en="Design Review & Approval" data-ar="مراجعة وموافقة التصميم">Design Review &amp; Approval</h4><ul><li data-en="Prototype presentation" data-ar="عرض النموذج الأولي">Prototype presentation</li><li data-en="Feedback & revisions" data-ar="الملاحظات والتعديلات">Feedback &amp; revisions</li><li data-en="Final approval" data-ar="الموافقة النهائية">Final approval</li></ul></div>
+      <div class="tl"><div class="tl-w" data-en="Week 4" data-ar="الأسبوع الرابع">Week 4</div><h4 data-en="Frontend Development" data-ar="تطوير الواجهة الأمامية">Frontend Development</h4><ul><li data-en="Responsive UI implementation" data-ar="تطبيق واجهة متجاوبة">Responsive UI implementation</li><li data-en="Animations & interactions" data-ar="رسوم متحركة وتفاعلات">Animations &amp; interactions</li></ul></div>
+      <div class="tl"><div class="tl-w" data-en="Week 5" data-ar="الأسبوع الخامس">Week 5</div><h4 data-en="Backend & Dashboard" data-ar="الباك إند ولوحة التحكم">Backend &amp; Dashboard</h4><ul><li data-en="Admin dashboard build" data-ar="بناء لوحة التحكم">Admin dashboard build</li><li data-en="CMS & database integration" data-ar="تكامل CMS وقاعدة البيانات">CMS &amp; database integration</li></ul></div>
+      <div class="tl"><div class="tl-w" data-en="Week 6" data-ar="الأسبوع السادس">Week 6</div><h4 data-en="Testing, SEO & Launch" data-ar="الاختبار والـSEO والإطلاق">Testing, SEO &amp; Launch</h4><ul><li data-en="Final QA testing" data-ar="الاختبار النهائي للجودة">Final QA testing</li><li data-en="SEO implementation" data-ar="تطبيق SEO">SEO implementation</li><li data-en="Deployment & training" data-ar="النشر والتدريب">Deployment &amp; training</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 11. EXPECTED OUTCOMES ══════════════ -->
+<section id="outcomes">
+  <div class="w">
+    <div class="f tc">
+      <span class="tag" data-en="Business Value" data-ar="القيمة التجارية">Business Value</span>
+      <h2 class="st"><em data-en="Expected Business" data-ar="النتائج التجارية">Expected Business</em> <span data-en="Outcomes" data-ar="المتوقعة">Outcomes</span></h2>
+      <p class="sub c" data-en="After launching the platform, the company will benefit from measurable, long-term business results." data-ar="بعد إطلاق المنصة، ستستفيد الشركة من نتائج أعمال قابلة للقياس وطويلة الأمد.">After launching the platform, the company will benefit from measurable, long-term business results.</p>
+    </div>
+    <div class="outcomes-grid f">
+      <div class="oc"><div class="oc-ico">📈</div><h4 data-en="Increased International Visibility" data-ar="زيادة الظهور الدولي">Increased International Visibility</h4><p data-en="Your products and company will be visible to international buyers searching online, around the clock." data-ar="منتجاتك وشركتك ستكون مرئية للمشترين الدوليين الباحثين عبر الإنترنت على مدار الساعة.">Your products and company will be visible to international buyers searching online, around the clock.</p></div>
+      <div class="oc"><div class="oc-ico">🌍</div><h4 data-en="Better Exposure in Global Markets" data-ar="انتشار أوسع في الأسواق العالمية">Better Exposure in Global Markets</h4><p data-en="Reach new export markets through the interactive map, SEO, and multilingual support." data-ar="الوصول لأسواق تصدير جديدة من خلال الخريطة التفاعلية وSEO والدعم متعدد اللغات.">Reach new export markets through the interactive map, SEO, and multilingual support.</p></div>
+      <div class="oc"><div class="oc-ico">📩</div><h4 data-en="More Qualified Export Inquiries" data-ar="مزيد من الاستفسارات المؤهلة">More Qualified Export Inquiries</h4><p data-en="Dedicated inquiry forms and quotation requests capture serious buyers directly into your dashboard." data-ar="نماذج الاستفسار وطلبات عروض الأسعار تلتقط المشترين الجادين مباشرة في لوحتك.">Dedicated inquiry forms and quotation requests capture serious buyers directly into your dashboard.</p></div>
+      <div class="oc"><div class="oc-ico">🤝</div><h4 data-en="Stronger Trust with Importers" data-ar="ثقة أقوى مع المستوردين">Stronger Trust with Importers</h4><p data-en="Certifications, quality standards, and professional presentation build credibility with global buyers." data-ar="الشهادات ومعايير الجودة والعرض الاحترافي تبني مصداقية مع المشترين العالميين.">Certifications, quality standards, and professional presentation build credibility with global buyers.</p></div>
+      <div class="oc"><div class="oc-ico">⚡</div><h4 data-en="Faster Inquiry Management" data-ar="إدارة استفسارات أسرع">Faster Inquiry Management</h4><p data-en="All inquiries are organized in the dashboard — no more lost emails or missed WhatsApp messages." data-ar="جميع الاستفسارات منظمة في اللوحة — لا مزيد من الإيميلات الضائعة أو رسائل واتساب الفائتة.">All inquiries are organized in the dashboard — no more lost emails or missed WhatsApp messages.</p></div>
+      <div class="oc"><div class="oc-ico">🔍</div><h4 data-en="Improved Search Engine Rankings" data-ar="تحسين تصنيفات محركات البحث">Improved Search Engine Rankings</h4><p data-en="SEO-first architecture with structured data, sitemaps, and optimized content drives organic traffic." data-ar="بنية SEO-First مع بيانات منظمة وخرائط الموقع ومحتوى محسّن تجلب زيارات عضوية.">SEO-first architecture with structured data, sitemaps, and optimized content drives organic traffic.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 12. DELIVERABLES ══════════════ -->
+<section id="deliverables">
+  <div class="w">
+    <div class="f tc">
+      <span class="tag" data-en="Final Deliverables" data-ar="المخرجات النهائية">Final Deliverables</span>
+      <h2 class="st"><em data-en="What You" data-ar="ما ستستلمه">What You</em> <span data-en="Will Receive" data-ar="في النهاية">Will Receive</span></h2>
+      <p class="sub c" data-en="Everything you need to launch and run your platform independently from day one." data-ar="كل ما تحتاجه لإطلاق وتشغيل منصتك بشكل مستقل من اليوم الأول.">Everything you need to launch and run your platform independently from day one.</p>
+    </div>
+    <div class="dv-grid f">
+      <div class="dv"><div class="dv-ico">🖥️</div><h4 data-en="Fully Responsive Website" data-ar="موقع متجاوب بالكامل">Fully Responsive Website</h4><p data-en="All 8 pages, mobile-first, fully tested across all devices" data-ar="جميع الـ8 صفحات، Mobile-First، مختبرة على جميع الأجهزة">All 8 pages, mobile-first, fully tested</p><span class="dv-ck">✓ Included</span></div>
+      <div class="dv"><div class="dv-ico">⚙️</div><h4 data-en="Admin Dashboard" data-ar="لوحة التحكم">Admin Dashboard</h4><p data-en="Full CMS to manage all content without any technical knowledge" data-ar="نظام إدارة محتوى كامل بدون أي معرفة تقنية">Full CMS — no technical knowledge needed</p><span class="dv-ck">✓ Included</span></div>
+      <div class="dv"><div class="dv-ico">🔍</div><h4 data-en="SEO Setup" data-ar="إعداد SEO">SEO Setup</h4><p data-en="Meta tags, XML sitemap, structured data, and robots.txt" data-ar="ميتا تاجز وخريطة XML وبيانات منظمة وrobots.txt">Meta tags, sitemap, structured data</p><span class="dv-ck">✓ Included</span></div>
+      <div class="dv"><div class="dv-ico">🎓</div><h4 data-en="Training Session" data-ar="جلسة تدريبية">Training Session</h4><p data-en="Complete walkthrough of the admin dashboard and all features" data-ar="شرح كامل للوحة التحكم وجميع المميزات">Full dashboard walkthrough session</p><span class="dv-ck">✓ Included</span></div>
+      <div class="dv"><div class="dv-ico">🚀</div><h4 data-en="Deployment Support" data-ar="دعم النشر">Deployment Support</h4><p data-en="Server setup, domain connection, and full go-live support" data-ar="إعداد السيرفر وربط الدومين ودعم الإطلاق الكامل">Server setup, domain &amp; go-live support</p><span class="dv-ck">✓ Included</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 13. CTA ══════════════ -->
+<section id="cta">
+  <div class="w cta-wrap f">
+    <span class="tag" style="background:rgba(201,162,39,.13);border-color:rgba(201,162,39,.3);color:var(--gold2)" data-en="Let's Work Together" data-ar="لنعمل معاً">Let's Work Together</span>
+    <h2 style="margin-top:14px"><em data-en="Ready to Transform" data-ar="مستعد لتحويل">Ready to Transform</em><br><span data-en="Your Digital Presence?" data-ar="حضورك الرقمي؟">Your Digital Presence?</span></h2>
+    <p data-en="Let's build a platform that puts your agricultural products in front of international buyers and generates real, measurable export opportunities." data-ar="لنبني منصة تضع منتجاتك الزراعية أمام المشترين الدوليين وتولد فرص تصدير حقيقية وقابلة للقياس.">Let's build a platform that puts your agricultural products in front of international buyers and generates real, measurable export opportunities.</p>
+    <div class="cta-chips">
+      <div class="chip">⚡ <span data-en="Up to 6-Week Delivery" data-ar="تسليم حتى 6 أسابيع">Up to 6-Week Delivery</span></div>
+      <div class="chip">🔒 <span data-en="Quality Guaranteed" data-ar="جودة مضمونة">Quality Guaranteed</span></div>
+      <div class="chip">📈 <span data-en="SEO Ready" data-ar="جاهز لـ SEO">SEO Ready</span></div>
+      <div class="chip">🌐 <span data-en="Bilingual AR/EN" data-ar="ثنائي اللغة">Bilingual AR/EN</span></div>
+      <div class="chip">⚙️ <span data-en="Full Admin Dashboard" data-ar="لوحة تحكم كاملة">Full Admin Dashboard</span></div>
+    </div>
+    <div class="cta-btns">
+      <a href="https://www.linkedin.com/in/yousef-eldbah/" target="_blank" class="btn-g2" data-en="🚀 Start Your Project" data-ar="🚀 ابدأ مشروعك">🚀 Start Your Project</a>
+      <a href="https://wa.me/20XXXXXXXXXX" class="btn-o2" data-en="💬 Schedule a Meeting" data-ar="💬 جدوّل اجتماعاً">💬 Schedule a Meeting</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-author">
+      <div class="ft-av">Y</div>
+      <div>
+        <div class="ft-name">Yousef Eldbah</div>
+        <div class="ft-role">Full Stack Developer</div>
+      </div>
+    </div>
+    <div class="ft-links">
+      <a href="https://www.linkedin.com/in/yousef-eldbah/" target="_blank" class="ft-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/YoussefEldbah" target="_blank" class="ft-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+  <div class="ft-copy" data-en="© 2025 Digital Transformation Proposal — B2B Agricultural Export Platform. Built with purpose." data-ar="© 2025 مقترح التحول الرقمي — منصة تصدير زراعي B2B. مبني بهدف.">© 2025 Digital Transformation Proposal — B2B Agricultural Export Platform. Built with purpose.</div>
+</footer>
+
+<script>
+// ── LANGUAGE ──
+let isAr = false;
+function toggleLang() {
+  isAr = !isAr;
+  const b = document.body, btn = document.querySelector('.lang-btn');
+  b.classList.toggle('ar', isAr);
+  b.setAttribute('lang', isAr ? 'ar' : 'en');
+  b.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+  btn.textContent = isAr ? '🌐 English' : '🌐 العربية';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const v = el.getAttribute('data-' + (isAr ? 'ar' : 'en'));
+    if (!v) return;
+    const textTags = ['A','BUTTON','SPAN','P','LI','TD','TH','H1','H2','H3','H4','H5','DIV','SMALL'];
+    textTags.includes(el.tagName) ? (el.innerHTML = v) : (el.textContent = v);
+  });
+}
+
+// ── SCROLL FADE-IN ──
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('on'), i * 55);
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.f, .f2').forEach(el => io.observe(el));
+
+// ── ACTIVE NAV LINK ──
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+  links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+</script>
+</body>
+</html>
